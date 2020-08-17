@@ -24,7 +24,7 @@ https://www.youtube.com/watch?v=WeUQVhmdtas
 @Entity
 @Table(name = "todo")
 @Access(AccessType.FIELD)//jpa will read value from fields(using reflection api) not by using getter ,
-public class ToDo extends BaseEntity {
+public class ToDo extends BaseEntity {//create table for this class not for parent class 
 
     @Column(name="title")
     private String title;

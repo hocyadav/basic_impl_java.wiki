@@ -1,4 +1,3 @@
-Welcome to the basic_impl_java wiki!
 
 [//https://www.objectdb.com/api/java/jpa/MappedSuperclass](//https://www.objectdb.com/api/java/jpa/MappedSuperclass)
 ```java

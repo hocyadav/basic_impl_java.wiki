@@ -14,6 +14,26 @@
 		assertEquals("Hariom Yadav", list.get(1));
 	}
 ```
+calling same function but Return multiple result 
+```java
+@Test
+	public void test_Answer() {
+		ArrayList list = Mockito.mock(ArrayList.class);
+		
+		Mockito.when(list.size()).thenAnswer(new Answer<Integer>() {
+			int count = 0;
+			@Override
+			public Integer answer(InvocationOnMock invocation) throws Throwable {
+				return ++count;//*here based on count we can call different logic/service and return as result and test
+			}
+		});
+		
+		assertEquals(1, list.size());
+		assertEquals(2, list.size());
+		assertEquals(3, list.size());
+	}
+```
+
 ```java
 @Test
 	public void mockLinkedListClass_() {

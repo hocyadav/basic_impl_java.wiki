@@ -1,3 +1,12 @@
+1. take any class for UNIT test
+2. if it has dependent then don't call that dependency(or facade) - solution: create a mock object 
+3. Now create the actual object of a class that we want to test - then use above mock obj to call method
+
+Note: when we call the dependency class method than by default it will call actual logic of that dependency instance method, but we are not testing that dependency class method, Solution: write when-then for that method (after step 2)
+
+https://www.youtube.com/watch?v=DyuWgBHfxNQ
+
+
 ```java
 @Test
 	public void mock_argumentMatcher() {

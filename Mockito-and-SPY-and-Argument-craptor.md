@@ -14,7 +14,28 @@
 		assertEquals("Hariom Yadav", list.get(1));
 	}
 ```
-
+```java
+@Test
+	public void mockLinkedListClass_() {
+		//mock creation
+		LinkedList list = Mockito.mock(LinkedList.class);//class
+		
+		//stubbing
+		Mockito.when(list.get(0)).thenReturn("hari");//*easy to understand
+		Mockito.doReturn("om").when(list).get(1);
+		Mockito.when(list.get(2)).thenReturn(new RuntimeException());
+		
+		System.out.println(list.get(0));
+		System.out.println(list.get(1));
+		System.out.println(list.get(999));//null
+		System.out.println(list.get(2));
+		
+		Mockito.verify(list).get(0);
+		Mockito.verify(list).get(1);
+		Mockito.verify(list).get(2);
+		//Mockito.verify(list, Mockito.times(4)).get(Mockito.anyInt());//called in sysout I think??
+	}
+```
 ```java
 //*imp
 	@Test(expected = RuntimeException.class)//4 : catching exception here 
